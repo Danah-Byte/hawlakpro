@@ -32,5 +32,6 @@ use the editor.
 ## Prototype architecture
 - Keep demo event, ticket, profile and role state in the shared React provider for the current session; the prototype intentionally has no persistence or external services.
 - Keep booking and approval transitions in browser-safe pure functions so capacity and publication rules can be tested independently.
+- Keep discovery filtering in a browser-safe pure function shared by the page and tests; derive weekend matching from event dates rather than event identifiers.
 - Use file routes for discovery, ticket wallet, profiles, event details and each management screen so demo navigation has stable URLs.
 - Use shared English/Arabic text selection and a shell direction attribute so all views mirror together.

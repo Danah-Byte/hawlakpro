@@ -5,3 +5,8 @@
 - [x] Verify workflow rules and desktop/mobile experience.
 
 - [x] Use Al Jouf throughout the bilingual experience.
+
+## Family-friendly events refresh
+- [x] Replace the event list with all 10 specified approved events and matching photos.
+- [x] Remove prohibited content and update bilingual category and interest choices.
+- [x] Verify filters and preserve registration, proposal, approval and role flows.

@@ -11,16 +11,15 @@ import {
   Dumbbell,
   Cpu,
   BookOpen,
-  Music2,
   Shapes,
   SlidersHorizontal,
   ChevronDown,
   Users,
-  Clock3,
+  GraduationCap,
   Flame,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { categories, type HawlakEvent } from "@/lib/hawlak-data";
+import { categories, filterEvents, type HawlakEvent } from "@/lib/hawlak-data";
 import { useHawlak } from "./context";
 import { LocationLabel } from "./shell";
 export function EventCard({ event }: { event: HawlakEvent }) {
@@ -59,7 +58,7 @@ export function EventCard({ event }: { event: HawlakEvent }) {
           <CalendarDays />
           <span>
             {a.t(event.date, event.dateAr)} <span className="mx-1">·</span>{" "}
-            {a.t(event.time, event.time.replace("PM", "م"))}
+            {a.t(event.time, event.time.replace("PM", "م").replace("AM", "ص"))}
           </span>
         </div>
         <div className="meta-line">
@@ -126,23 +125,8 @@ export function Discover() {
   const [venue, setVenue] = useState("all");
   const [budget, setBudget] = useState("all");
   const [sort, setSort] = useState("recommended");
-  const icons = [Shapes, Palette, Dumbbell, Cpu, BookOpen, Palette, Music2];
-  let events = a.events.filter(
-    (e) =>
-      e.status === "approved" &&
-      (category === "All events" ||
-        e.category === category ||
-        (category === "Art" && e.id === "pottery")) &&
-      (venue === "all" || e.venue === venue) &&
-      (budget === "all" || (budget === "free" ? e.price === 0 : e.price > 0)) &&
-      (date === "all" ||
-        (date === "weekend"
-          ? ["pottery", "photo", "calligraphy"].includes(e.id)
-          : e.day === date)) &&
-      `${e.title} ${e.titleAr} ${e.venue} ${e.venueAr} ${e.category}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
+  const icons = [Shapes, Palette, BookOpen, Cpu, Dumbbell, GraduationCap, Users];
+  let events = filterEvents(a.events, { query, category, date, venue, budget });
   events = [...events].sort((x, y) =>
     sort === "price"
       ? x.price - y.price
@@ -166,7 +150,7 @@ export function Discover() {
           </div>
           <span className="edition">
             <CalendarDays />
-            {a.t("THE NOVEMBER EDITION", "فعاليات نوفمبر")}
+            {a.t("NOVEMBER — DECEMBER", "فعاليات نوفمبر — ديسمبر")}
           </span>
         </div>
       </section>

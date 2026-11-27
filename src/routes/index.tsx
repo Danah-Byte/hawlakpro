@@ -5,7 +5,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Discover Al Jouf",
-      "Find workshops, music, culture and community experiences around you in Al Jouf.",
+      "Find workshops, crafts, culture and community experiences around you in Al Jouf.",
     ),
   component: Discover,
 });

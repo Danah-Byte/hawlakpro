@@ -1,28 +1,131 @@
 import { describe, it, expect } from "vitest";
-import { initialEvents, registerForEvent, cancelTicket, approveEvent } from "@/lib/hawlak-data";
+import {
+  initialEvents,
+  categories,
+  filterEvents,
+  registerForEvent,
+  cancelTicket,
+  approveEvent,
+} from "@/lib/hawlak-data";
 describe("HAWLAK prototype rules", () => {
-  it("includes the requested pottery price and capacity", () => {
-    const e = initialEvents.find((x) => x.id === "pottery");
-    expect(e?.price).toBe(60);
-    expect(e?.capacity).toBe(20);
-    expect(e?.seats).toBe(8);
+  it("has exactly ten approved family-friendly experiences", () => {
+    expect(initialEvents).toHaveLength(10);
+    expect(initialEvents.every((e) => e.status === "approved")).toBe(true);
   });
-  it("includes a free book club with 20 available seats", () => {
-    const e = initialEvents.find((x) => x.id === "books");
-    expect(e?.price).toBe(0);
-    expect(e?.seats).toBe(20);
+  it("excludes prohibited categories and activities", () => {
+    expect(
+      initialEvents
+        .map((e) =>
+          [e.title, e.titleAr, e.category, e.categoryAr, e.description, e.descriptionAr].join(" "),
+        )
+        .join(" "),
+    ).not.toMatch(/music|open mic|nightlife|موسيقى|الميكروفون/i);
+    expect(categories.map((c) => c.en)).toEqual([
+      "All events",
+      "Art & Crafts",
+      "Culture & Reading",
+      "Tech & Innovation",
+      "Sports & Outdoors",
+      "Workshops & Learning",
+      "Community & Family",
+    ]);
   });
-  it("includes open mic at SAR 25 with 15 of 20 seats", () => {
-    const e = initialEvents.find((x) => x.id === "music");
-    expect(e?.price).toBe(25);
-    expect(e?.seats).toBe(15);
-    expect(e?.capacity).toBe(20);
+  it.each([
+    ["pottery", 60, 8, 20, "2026-11-28", "5:00 PM", "Al Jouf Arts Studio", "2.1", "Art & Crafts"],
+    ["books", 0, 18, 20, "2026-11-29", "8:00 PM", "Public Library", "1.4", "Culture & Reading"],
+    [
+      "calligraphy",
+      35,
+      12,
+      15,
+      "2026-11-30",
+      "6:30 PM",
+      "Heritage Cultural Center",
+      "2.4",
+      "Art & Crafts",
+    ],
+    ["ai", 0, 10, 25, "2026-12-01", "5:30 PM", "Innovation Hub", "3.2", "Tech & Innovation"],
+    ["walk", 0, 22, 30, "2026-12-02", "7:00 AM", "Al-Noor Park", "2.6", "Sports & Outdoors"],
+    ["crochet", 45, 6, 12, "2026-12-03", "4:30 PM", "Craft Corner", "1.8", "Workshops & Learning"],
+    ["photo", 40, 9, 16, "2026-12-04", "4:00 PM", "Old Town Plaza", "2.9", "Art & Crafts"],
+    ["robotics", 50, 7, 15, "2026-12-05", "3:00 PM", "Tech Lab", "4.1", "Tech & Innovation"],
+    [
+      "boardgames",
+      20,
+      14,
+      24,
+      "2026-12-06",
+      "6:00 PM",
+      "Community Lounge",
+      "2.0",
+      "Community & Family",
+    ],
+    ["sadu", 0, 16, 20, "2026-12-07", "5:00 PM", "Cultural Forum", "3.5", "Culture & Reading"],
+  ])(
+    "uses the specified event values for %s",
+    (id, price, seats, capacity, day, time, venue, distance, category) => {
+      expect(initialEvents.find((e) => e.id === id)).toMatchObject({
+        price,
+        seats,
+        capacity,
+        day,
+        time,
+        venue,
+        distance,
+        category,
+      });
+    },
+  );
+  it("filters all categories without cross-category leakage", () => {
+    const counts = [3, 2, 2, 1, 1, 1];
+    categories.slice(1).forEach((c, i) => {
+      const result = filterEvents(initialEvents, { category: c.en });
+      expect(result).toHaveLength(counts[i] ?? 0);
+      expect(result.every((e) => e.category === c.en)).toBe(true);
+    });
   });
-  it("includes photography at SAR 40 with 12 of 15 seats", () => {
-    const e = initialEvents.find((x) => x.id === "photo");
-    expect(e?.price).toBe(40);
-    expect(e?.seats).toBe(12);
-    expect(e?.capacity).toBe(15);
+  it("searches English and Arabic names, venues and categories", () => {
+    expect(filterEvents(initialEvents, { query: "robotics" }).map((e) => e.id)).toEqual([
+      "robotics",
+    ]);
+    expect(filterEvents(initialEvents, { query: "الذكاء الاصطناعي" }).map((e) => e.id)).toEqual([
+      "ai",
+    ]);
+    expect(filterEvents(initialEvents, { query: "Public Library" }).map((e) => e.id)).toEqual([
+      "books",
+    ]);
+    expect(filterEvents(initialEvents, { query: "المجتمع والأسرة" }).map((e) => e.id)).toEqual([
+      "boardgames",
+    ]);
+  });
+  it("filters free and paid budgets", () => {
+    expect(filterEvents(initialEvents, { budget: "free" }).map((e) => e.id)).toEqual([
+      "books",
+      "ai",
+      "walk",
+      "sadu",
+    ]);
+    expect(filterEvents(initialEvents, { budget: "paid" })).toHaveLength(6);
+  });
+  it("filters dates, places and combined criteria", () => {
+    initialEvents.forEach((e) => {
+      expect(filterEvents(initialEvents, { date: e.day })).toHaveLength(1);
+      expect(filterEvents(initialEvents, { venue: e.venue }).map((x) => x.id)).toEqual([e.id]);
+    });
+    expect(
+      filterEvents(initialEvents, {
+        category: "Tech & Innovation",
+        budget: "free",
+        venue: "Innovation Hub",
+      }).map((e) => e.id),
+    ).toEqual(["ai"]);
+  });
+  it("uses Friday and Saturday for Saudi weekend dates instead of event IDs", () => {
+    expect(filterEvents(initialEvents, { date: "weekend" }).map((e) => e.id)).toEqual([
+      "pottery",
+      "photo",
+      "robotics",
+    ]);
   });
   it("registration creates a confirmed ticket and consumes exactly one seat", () => {
     const d = registerForEvent(initialEvents, [], "pottery");
@@ -41,8 +144,11 @@ describe("HAWLAK prototype rules", () => {
     ).toBe(8);
   });
   it("pending proposals cannot be booked before approval", () => {
-    expect(registerForEvent(initialEvents, [], "calligraphy").tickets).toHaveLength(0);
-    const events = approveEvent(initialEvents, "calligraphy");
+    const pending = initialEvents.map((e) =>
+      e.id === "calligraphy" ? { ...e, status: "pending" as const } : e,
+    );
+    expect(registerForEvent(pending, [], "calligraphy").tickets).toHaveLength(0);
+    const events = approveEvent(pending, "calligraphy");
     expect(events.find((e) => e.id === "calligraphy")?.status).toBe("approved");
     expect(registerForEvent(events, [], "calligraphy").tickets).toHaveLength(1);
   });

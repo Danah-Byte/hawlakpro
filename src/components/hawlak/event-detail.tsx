@@ -123,7 +123,8 @@ export function EventDetail({ eventId }: { eventId: string }) {
           </p>
           <div className="meta-line">
             <CalendarDays />
-            {a.t(event.date, event.dateAr)} · {a.t(event.time, event.time.replace("PM", "م"))}
+            {a.t(event.date, event.dateAr)} ·{" "}
+            {a.t(event.time, event.time.replace("PM", "م").replace("AM", "ص"))}
           </div>
           <div className="meta-line">
             <MapPin />
@@ -335,7 +336,8 @@ export function EventDetail({ eventId }: { eventId: string }) {
                 <div>
                   <span>{a.t("Date", "التاريخ")}</span>
                   <span>
-                    {a.t(event.date, event.dateAr)} · {event.time}
+                    {a.t(event.date, event.dateAr)} ·{" "}
+                    {a.t(event.time, event.time.replace("PM", "م").replace("AM", "ص"))}
                   </span>
                 </div>
                 <div>
