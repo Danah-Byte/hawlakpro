@@ -1,3 +1,4 @@
+import { getDemoLocation, type EventLocation } from "./hawlak-locations";
 import pottery from "@/assets/pottery.asset.json";
 import books from "@/assets/books.asset.json";
 import photo from "@/assets/photo.asset.json";
@@ -32,6 +33,7 @@ export type HawlakEvent = {
   description: string;
   descriptionAr: string;
   day: string;
+  location: EventLocation;
 };
 export type Ticket = { id: string; eventId: string; status: "confirmed" | "cancelled" };
 export const initialEvents: HawlakEvent[] = [
@@ -46,6 +48,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-11-28",
     time: "5:00 PM",
     venue: "Al Jouf Arts Studio",
+    location: getDemoLocation("Al Jouf Arts Studio"),
     venueAr: "استوديو الفنون بالجوف",
     distance: "2.1",
     price: 60,
@@ -70,6 +73,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-11-29",
     time: "8:00 PM",
     venue: "Public Library",
+    location: getDemoLocation("Public Library"),
     venueAr: "المكتبة العامة",
     distance: "1.4",
     price: 0,
@@ -94,6 +98,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-11-30",
     time: "6:30 PM",
     venue: "Heritage Cultural Center",
+    location: getDemoLocation("Heritage Cultural Center"),
     venueAr: "مركز التراث الثقافي",
     distance: "2.4",
     price: 35,
@@ -118,6 +123,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-01",
     time: "5:30 PM",
     venue: "Innovation Hub",
+    location: getDemoLocation("Innovation Hub"),
     venueAr: "مركز الابتكار",
     distance: "3.2",
     price: 0,
@@ -142,6 +148,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-02",
     time: "7:00 AM",
     venue: "Al-Noor Park",
+    location: getDemoLocation("Al-Noor Park"),
     venueAr: "حديقة النور",
     distance: "2.6",
     price: 0,
@@ -166,6 +173,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-03",
     time: "4:30 PM",
     venue: "Craft Corner",
+    location: getDemoLocation("Craft Corner"),
     venueAr: "ركن الحرف",
     distance: "1.8",
     price: 45,
@@ -190,6 +198,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-04",
     time: "4:00 PM",
     venue: "Old Town Plaza",
+    location: getDemoLocation("Old Town Plaza"),
     venueAr: "ساحة البلدة القديمة",
     distance: "2.9",
     price: 40,
@@ -214,6 +223,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-05",
     time: "3:00 PM",
     venue: "Tech Lab",
+    location: getDemoLocation("Tech Lab"),
     venueAr: "معمل التقنية",
     distance: "4.1",
     price: 50,
@@ -238,6 +248,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-06",
     time: "6:00 PM",
     venue: "Community Lounge",
+    location: getDemoLocation("Community Lounge"),
     venueAr: "صالة المجتمع",
     distance: "2.0",
     price: 20,
@@ -262,6 +273,7 @@ export const initialEvents: HawlakEvent[] = [
     day: "2026-12-07",
     time: "5:00 PM",
     venue: "Cultural Forum",
+    location: getDemoLocation("Cultural Forum"),
     venueAr: "المنتدى الثقافي",
     distance: "3.5",
     price: 0,

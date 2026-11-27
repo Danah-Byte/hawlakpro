@@ -8,6 +8,7 @@ import {
   Plus,
   ClipboardList,
   MapPin,
+  Map,
   ChevronDown,
   Heart,
   ArrowUpRight,
@@ -29,6 +30,7 @@ export function Shell({ children }: { children: ReactNode }) {
     a.role === "student"
       ? [
           { to: "/" as const, en: "Discover", ar: "اكتشف", icon: Compass },
+          { to: "/map" as const, en: "Map", ar: "الخريطة", icon: Map },
           { to: "/tickets" as const, en: "My Tickets", ar: "تذاكري", icon: Ticket },
           { to: "/profile" as const, en: "Profile", ar: "الملف الشخصي", icon: UserRound },
         ]
@@ -106,19 +108,21 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <div className="container">
-        <footer className="footer">
-          <span>© 2026 HAWLAK · {a.t("Made for our community.", "صُنع لمجتمعنا.")}</span>
-          <span className="footer-tagline">
-            <Heart />
-            {a.t("Local events. Real connections.", "فعاليات قريبة. علاقات حقيقية.")}
-          </span>
-          <Button variant="link" size="sm" onClick={() => setEntry(true)}>
-            {a.t("Explore demo roles", "استكشف أدوار التجربة")}
-            <ArrowUpRight className="rtl-arrow" />
-          </Button>
-        </footer>
-      </div>
+      {location.pathname !== "/map" && (
+        <div className="container">
+          <footer className="footer">
+            <span>© 2026 HAWLAK · {a.t("Made for our community.", "صُنع لمجتمعنا.")}</span>
+            <span className="footer-tagline">
+              <Heart />
+              {a.t("Local events. Real connections.", "فعاليات قريبة. علاقات حقيقية.")}
+            </span>
+            <Button variant="link" size="sm" onClick={() => setEntry(true)}>
+              {a.t("Explore demo roles", "استكشف أدوار التجربة")}
+              <ArrowUpRight className="rtl-arrow" />
+            </Button>
+          </footer>
+        </div>
+      )}
       <nav className="bottom-nav">{nav}</nav>
       <Dialog open={entry} onOpenChange={setEntry}>
         <DialogContent dir={a.lang === "ar" ? "rtl" : "ltr"}>

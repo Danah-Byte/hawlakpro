@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AllEventsRouteImport } from './routes/all-events'
 import { Route as CreateEventRouteImport } from './routes/create-event'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as MyEventsRouteImport } from './routes/my-events'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RequestsRouteImport } from './routes/requests'
@@ -31,6 +32,11 @@ const AllEventsRoute = AllEventsRouteImport.update({
 const CreateEventRoute = CreateEventRouteImport.update({
   id: '/create-event',
   path: '/create-event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyEventsRoute = MyEventsRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/all-events': typeof AllEventsRoute
   '/create-event': typeof CreateEventRoute
+  '/map': typeof MapRoute
   '/my-events': typeof MyEventsRoute
   '/profile': typeof ProfileRoute
   '/requests': typeof RequestsRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/all-events': typeof AllEventsRoute
   '/create-event': typeof CreateEventRoute
+  '/map': typeof MapRoute
   '/my-events': typeof MyEventsRoute
   '/profile': typeof ProfileRoute
   '/requests': typeof RequestsRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/all-events': typeof AllEventsRoute
   '/create-event': typeof CreateEventRoute
+  '/map': typeof MapRoute
   '/my-events': typeof MyEventsRoute
   '/profile': typeof ProfileRoute
   '/requests': typeof RequestsRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/all-events'
     | '/create-event'
+    | '/map'
     | '/my-events'
     | '/profile'
     | '/requests'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/all-events'
     | '/create-event'
+    | '/map'
     | '/my-events'
     | '/profile'
     | '/requests'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/all-events'
     | '/create-event'
+    | '/map'
     | '/my-events'
     | '/profile'
     | '/requests'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AllEventsRoute: typeof AllEventsRoute
   CreateEventRoute: typeof CreateEventRoute
+  MapRoute: typeof MapRoute
   MyEventsRoute: typeof MyEventsRoute
   ProfileRoute: typeof ProfileRoute
   RequestsRoute: typeof RequestsRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/create-event'
       fullPath: '/create-event'
       preLoaderRoute: typeof CreateEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-events': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AllEventsRoute: AllEventsRoute,
   CreateEventRoute: CreateEventRoute,
+  MapRoute: MapRoute,
   MyEventsRoute: MyEventsRoute,
   ProfileRoute: ProfileRoute,
   RequestsRoute: RequestsRoute,

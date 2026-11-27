@@ -10,3 +10,7 @@
 - [x] Replace the event list with all 10 specified approved events and matching photos.
 - [x] Remove prohibited content and update bilingual category and interest choices.
 - [x] Verify filters and preserve registration, proposal, approval and role flows.
+
+## Student map
+- [ ] Add key-free city map, approved-event pins, bilingual filters and event previews.
+- [ ] Verify booking and approval sync, pan/zoom, and desktop/mobile RTL layouts.

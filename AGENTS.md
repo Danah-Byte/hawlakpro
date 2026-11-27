@@ -35,3 +35,5 @@ use the editor.
 - Keep discovery filtering in a browser-safe pure function shared by the page and tests; derive weekend matching from event dates rather than event identifiers.
 - Use file routes for discovery, ticket wallet, profiles, event details and each management screen so demo navigation has stable URLs.
 - Use shared English/Arabic text selection and a shell direction attribute so all views mirror together.
+- Load Leaflet only through a hydration-gated lazy map module; it needs browser DOM globals and must not execute during SSR.
+- Store fictional venue positions with each event, including proposals, and use key-free OpenStreetMap raster tiles with attribution; no geocoding or external credentials are needed for the demo.

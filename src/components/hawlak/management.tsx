@@ -1,3 +1,4 @@
+import { getDemoLocation } from "@/lib/hawlak-locations";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CalendarDays, Plus, Check, ClipboardList, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -246,6 +247,7 @@ export function CreateEvent() {
       dateAr: arDate,
       time: `${hour % 12 || 12}:${time[1] ?? "00"} ${hour >= 12 ? "PM" : "AM"}`,
       venue: get("venue"),
+      location: getDemoLocation(get("venue")),
       venueAr: get("venue"),
       distance: "1.8",
       price: Number(get("price")),
