@@ -33,7 +33,15 @@ export function EventCard({ event }: { event: HawlakEvent }) {
           params={{ eventId: event.id }}
           aria-label={a.t(event.title, event.titleAr)}
         >
-          <img className="event-image" src={event.image} alt={a.t(event.title, event.titleAr)} />
+         <img
+  className="event-image"
+  src={event.image}
+  alt={a.t(event.title, event.titleAr)}
+  onError={(e) => {
+    e.currentTarget.src =
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=900&auto=format&fit=crop";
+  }}
+/>
         </Link>
         <span className="image-badge">{a.t(event.category, event.categoryAr)}</span>
         <Button
