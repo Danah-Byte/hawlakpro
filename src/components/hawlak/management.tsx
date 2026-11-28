@@ -147,8 +147,7 @@ export function Management({ mode }: { mode: "organiser" | "requests" | "all" })
                   </td>
                   <td>
                     {mode === "requests" ? (
-                <>
-        <Button
+<div className="flex items-center gap-2">        <Button
           size="sm"
           onClick={() => {
             a.approve(e.id);
@@ -182,7 +181,7 @@ export function Management({ mode }: { mode: "organiser" | "requests" | "all" })
         >
           {a.t("Reject", "رفض")}
         </Button>
-      </>
+     </div>
                     ) : e.status === "pending" && mode === "organiser" ? (
                       <span
                         title={a.t(
