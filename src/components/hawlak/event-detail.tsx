@@ -236,7 +236,7 @@ export function EventDetail({ eventId }: { eventId: string }) {
             <Info />
             {a.t(
               "This event is actively suggested to residents with matching interests.",
-              "تُقترح هذه الفعالية للمقيمين ذوي الاهتمامات المناسبة.",
+              "تُقترح هذه الفعالية للمشاركون ذوي الاهتمامات المناسبة.",
             )}
           </div>
           <div className="section-heading">
