@@ -147,21 +147,42 @@ export function Management({ mode }: { mode: "organiser" | "requests" | "all" })
                   </td>
                   <td>
                     {mode === "requests" ? (
-                      <Button
-                        size="sm"
-                        onClick={() => {
-                          a.approve(e.id);
-                          toast.success(
-                            a.t(
-                              "Event approved. Now live on Discover.",
-                              "تم اعتماد الفعالية. تظهر الآن في صفحة الاكتشاف.",
-                            ),
-                          );
-                        }}
-                      >
-                        <Check />
-                        {a.t("Approve", "اعتماد")}
-                      </Button>
+                <>
+        <Button
+          size="sm"
+          onClick={() => {
+            a.approve(e.id);
+            toast.success(
+              a.t(
+                "Event approved. Now live on Discover.",
+                "تم اعتماد الفعالية. تظهر الآن في صفحة الاكتشاف"
+              )
+            );
+          }}
+        >
+          <Check />
+          {a.t("Approve", "اعتماد")}
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            if (typeof a.reject === "function") {
+              a.reject(e.id);
+            } else if (typeof a.updateStatus === "function") {
+              a.updateStatus(e.id, "rejected");
+            }
+            toast.error(
+              a.t(
+                "Event rejected.",
+                "تم رفض الفعالية."
+              )
+            );
+          }}
+        >
+          {a.t("Reject", "رفض")}
+        </Button>
+      </>
                     ) : e.status === "pending" && mode === "organiser" ? (
                       <span
                         title={a.t(
