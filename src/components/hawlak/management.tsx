@@ -365,8 +365,8 @@ export function CreateEvent() {
           <div className="info-notice mt-6">
             <CalendarDays />
             {a.t(
-              "Your event will be visible to residents after admin approval.",
-              "ستظهر فعاليتك للمقيمين بعد موافقة المشرف.",
+              "Your event will be visible to participants after admin approval.",
+              "ستظهر فعاليتك للمشاركين بعد موافقة المشرف.",
             )}
           </div>
           <div className="form-actions">
