@@ -1,14 +1,5 @@
 import { getDemoLocation, type EventLocation } from "./hawlak-locations";
-import pottery from "@/assets/pottery.asset.json";
-import books from "@/assets/books.asset.json";
-import photo from "@/assets/photo.asset.json";
-import calligraphy from "@/assets/calligraphy.asset.json";
-import ai from "@/assets/ai.asset.json";
-import walk from "@/assets/walk.asset.json";
-import crochet from "@/assets/crochet.asset.json";
-import robotics from "@/assets/robotics.asset.json";
-import boardgames from "@/assets/boardgames.asset.json";
-import sadu from "@/assets/sadu.asset.json";
+import { eventImages } from "./hawlak-images";
 
 export type Role = "student" | "organiser" | "admin";
 export type EventStatus = "approved" | "pending";
@@ -54,7 +45,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 60,
     seats: 8,
     capacity: 20,
-    image: pottery.url,
+    image: eventImages.pottery,
     status: "approved",
     organiser: "Noura Al-Salem",
     description:
@@ -79,7 +70,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 0,
     seats: 18,
     capacity: 20,
-    image: books.url,
+    image: eventImages.books,
     status: "approved",
     organiser: "Sara Al-Rashid",
     description:
@@ -104,7 +95,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 35,
     seats: 12,
     capacity: 15,
-    image: calligraphy.url,
+    image: eventImages.calligraphy,
     status: "approved",
     organiser: "Noura Al-Salem",
     description:
@@ -129,7 +120,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 0,
     seats: 10,
     capacity: 25,
-    image: ai.url,
+    image: eventImages.ai,
     status: "approved",
     organiser: "Faisal Al-Hamad",
     description:
@@ -154,7 +145,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 0,
     seats: 22,
     capacity: 30,
-    image: walk.url,
+    image: eventImages.walk,
     status: "approved",
     organiser: "Abdullah Al-Shammari",
     description:
@@ -179,7 +170,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 45,
     seats: 6,
     capacity: 12,
-    image: crochet.url,
+    image: eventImages.crochet,
     status: "approved",
     organiser: "Noura Al-Salem",
     description:
@@ -204,7 +195,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 40,
     seats: 9,
     capacity: 16,
-    image: photo.url,
+    image: eventImages.photo,
     status: "approved",
     organiser: "Noura Al-Salem",
     description:
@@ -229,7 +220,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 50,
     seats: 7,
     capacity: 15,
-    image: robotics.url,
+    image: eventImages.robotics,
     status: "approved",
     organiser: "Faisal Al-Hamad",
     description:
@@ -254,7 +245,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 20,
     seats: 14,
     capacity: 24,
-    image: boardgames.url,
+    image: eventImages.boardgames,
     status: "approved",
     organiser: "Sara Al-Rashid",
     description:
@@ -279,7 +270,7 @@ export const initialEvents: HawlakEvent[] = [
     price: 0,
     seats: 16,
     capacity: 20,
-    image: sadu.url,
+    image: eventImages.sadu,
     status: "approved",
     organiser: "Noura Al-Salem",
     description:

@@ -12,5 +12,11 @@
 - [x] Verify filters and preserve registration, proposal, approval and role flows.
 
 ## Student map
-- [ ] Add key-free city map, approved-event pins, bilingual filters and event previews.
-- [ ] Verify booking and approval sync, pan/zoom, and desktop/mobile RTL layouts.
+- [x] Add key-free city map, approved-event pins, bilingual filters and event previews.
+- [x] Verify booking and approval sync, pan/zoom, and desktop/mobile RTL layouts.
+
+## Vercel images and identity
+- [x] Preserve all current event content and details unchanged.
+- [x] Make every event image portable to Vercel with its own correct image.
+- [x] Blend existing teal with warm amber and navy using identity tokens only.
+- [ ] Verify corrected image loading on https://hawlakpro-w44n.vercel.app — blocked until Vercel deploys this update; current live deployment still references missing Lovable-only image paths.

@@ -37,3 +37,4 @@ use the editor.
 - Use shared English/Arabic text selection and a shell direction attribute so all views mirror together.
 - Load Leaflet only through a hydration-gated lazy map module; it needs browser DOM globals and must not execute during SSR.
 - Store fictional venue positions with each event, including proposals, and use key-free OpenStreetMap raster tiles with attribution; no geocoding or external credentials are needed for the demo.
+- Serve Vercel-portable event photographs from committed `public/images/events` WebP exports while retaining the original CDN pointers; Lovable-only relative asset endpoints cannot resolve on external hosts.

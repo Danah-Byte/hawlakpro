@@ -21,8 +21,8 @@
   --color-secondary-foreground: var(--primary);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--secondary);
-  --color-accent-foreground: var(--primary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--primary-foreground);
   --color-border: var(--border);
@@ -40,11 +40,15 @@
   --primary: oklch(0.438 0.068 180);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.936 0.022 172);
+  --accent: oklch(0.95 0.045 65);
+  --accent-foreground: oklch(0.4 0.075 52);
+  --brand-amber: oklch(0.655 0.147 53);
+  --brand-amber-soft: oklch(0.96 0.028 65);
   --muted: oklch(0.951 0.004 85);
   --muted-foreground: oklch(0.503 0.031 263);
   --border: oklch(0.905 0.009 85);
-  --warning: oklch(0.655 0.147 53);
-  --warning-soft: oklch(0.96 0.028 65);
+  --warning: var(--brand-amber);
+  --warning-soft: var(--brand-amber-soft);
   --destructive: oklch(0.55 0.18 25);
   --overlay: oklch(0.2 0.025 263 / 45%);
   --shadow-card: 0 3px 12px oklch(0.25 0.025 180 / 3%);
@@ -144,6 +148,7 @@
   right: 0;
   background: var(--card);
   border-width: 4px;
+  border-color: var(--brand-amber);
 }
 .brand-word {
   font-size: 23px;
@@ -439,10 +444,10 @@
   inset-inline-start: 14px;
   font-size: 10px;
   font-weight: 600;
-  background: var(--card);
+  background: var(--brand-amber-soft);
   padding: 5px 10px;
   border-radius: 4px;
-  color: var(--primary);
+  color: var(--accent-foreground);
 }
 .save-button {
   position: absolute;
@@ -598,7 +603,7 @@
 .community-icon {
   width: 40px;
   height: 40px;
-  background: var(--secondary);
+  background: var(--brand-amber-soft);
   display: grid;
   place-items: center;
   border-radius: 50%;
