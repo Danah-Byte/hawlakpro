@@ -95,7 +95,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 value={a.role}
                 onChange={(e) => switchRole(e.target.value as Role)}
               >
-                <option value="student">{a.t("Demo: Student", "تجربة: مقيم")}</option>
+                <option value="student">{a.t("Demo: participant", "تجربة: مشارك")}</option>
                 <option value="organiser">{a.t("Demo: Organiser", "تجربة: منظّم")}</option>
                 <option value="admin">{a.t("Demo: Admin", "تجربة: مشرف")}</option>
               </select>
@@ -144,7 +144,7 @@ export function Shell({ children }: { children: ReactNode }) {
               >
                 {a.t(
                   `Continue as ${r === "student" ? "Student" : r === "organiser" ? "Organiser" : "Admin"}`,
-                  `متابعة كـ${r === "student" ? "مقيم" : r === "organiser" ? "منظّم" : "مشرف"}`,
+                  `متابعة كـ${r === "participant" ? "مشارك" : r === "organiser" ? "منظّم" : "مشرف"}`,
                 )}
               </Button>
             ))}
