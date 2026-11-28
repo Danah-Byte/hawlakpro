@@ -138,8 +138,7 @@ export function Management({ mode }: { mode: "organiser" | "requests" | "all" })
                     </small>
                   </td>
                   <td>
-                    <span className={`badge ${e.status === "pending" ? "pending" : e.status === "rejected" ? "rejected" : "approved"}`}>
-  {a.t(
+<span className={`badge ${e.status === "pending" ? "pending" : e.status === "rejected" ? "!bg-red-100 !text-red-700 !border-red-200" : "approved"}`}>  {a.t(
     e.status === "pending"
       ? "Pending Admin Approval"
       : e.status === "rejected"
