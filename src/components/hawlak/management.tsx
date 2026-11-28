@@ -138,12 +138,20 @@ export function Management({ mode }: { mode: "organiser" | "requests" | "all" })
                     </small>
                   </td>
                   <td>
-                    <span className={`badge ${e.status === "pending" ? "pending" : ""}`}>
-                      {a.t(
-                        e.status === "pending" ? "Pending Admin Approval" : "Approved by Admin",
-                        e.status === "pending" ? "بانتظار موافقة المشرف" : "معتمدة من المشرف",
-                      )}
-                    </span>
+                    <span className={`badge ${e.status === "pending" ? "pending" : e.status === "rejected" ? "rejected" : "approved"}`}>
+  {a.t(
+    e.status === "pending"
+      ? "Pending Admin Approval"
+      : e.status === "rejected"
+      ? "Rejected by Admin"
+      : "Approved by Admin",
+    e.status === "pending"
+      ? "بانتظار موافقة المشرف"
+      : e.status === "rejected"
+      ? "مرفوضة من المشرف"
+      : "معتمدة من المشرف"
+  )}
+</span>
                   </td>
                   <td>
                     {mode === "requests" ? (
