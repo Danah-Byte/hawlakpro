@@ -248,7 +248,7 @@ export function Profile() {
                   : a.role === "organiser"
                     ? "Organiser"
                     : "Admin",
-                a.role === "student" ? "مقيم" : a.role === "organiser" ? "منظّم" : "مشرف",
+                a.role === "participant" ? "مشارك" : a.role === "organiser" ? "منظّم" : "مشرف",
               )}
             />
           </label>
