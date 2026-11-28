@@ -21,6 +21,7 @@ type AppState = {
   register: (id: string) => void;
   cancel: (id: string) => void;
   approve: (id: string) => void;
+  reject: (id: string) => void;
   propose: (event: HawlakEvent) => void;
   name: string;
   setName: (name: string) => void;
@@ -55,6 +56,13 @@ export function HawlakProvider({ children }: { children: ReactNode }) {
           setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])),
         register: (id) => setData((d) => registerForEvent(d.events, d.tickets, id)),
         cancel: (id) => setData((d) => cancelTicket(d.events, d.tickets, id)),
+        reject: (id) =>
+  setData((d) => ({
+    ...d,
+    events: d.events.map((ev) =>
+      ev.id === id ? { ...ev, status: "rejected" } : ev
+    ),
+  })),
         approve: (id) => setData((d) => ({ ...d, events: approveEvent(d.events, id) })),
         propose: (event) => setData((d) => ({ ...d, events: [...d.events, event] })),
         name,
