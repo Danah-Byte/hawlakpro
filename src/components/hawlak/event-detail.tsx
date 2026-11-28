@@ -264,23 +264,26 @@ export function EventDetail({ eventId }: { eventId: string }) {
               </thead>
               <tbody>
                 {Array.from({ length: event.capacity - event.seats + 2 }, (_, i) => {
-                  const names = [
-                    "Maha Al-Otaibi",
-                    "Abdullah Al-Shammari",
-                    "Reem Al-Salem",
-                    "Omar Al-Hamad",
-                  ];
-                  const person = names[i % 4] ?? "Guest";
-                  return (
-                    <tr key={i}>
-                      <td>
-                        {a.t(
-                          person,
-                          ["مها العتيبي", "عبدالله الشمري", "ريم السالم", "عمر الحمد"][i % 4] ??
-                            "ضيف",
-                        )}
-                      </td>
-                      <td>guest{i + 1}@example.com</td>
+                 
+                  const guestList = [
+  { en: "Noura Al-Harbi", ar: "نورة الحربي", email: "noura.alharbi@example.com" },
+  { en: "Faisal Al-Qahtani", ar: "فيصل القحطاني", email: "faisal.qahtani@example.com" },
+  { en: "Lama Al-Ghamdi", ar: "لمى الغامدي", email: "lama.alghamdi@example.com" },
+  { en: "Tariq Al-Dossari", ar: "طارق الدوسري", email: "tariq.dossari@example.com" },
+  { en: "Sara Al-Mutairi", ar: "سارة المطيري", email: "sara.mutairi@example.com" },
+  { en: "Yousef Al-Zahrani", ar: "يوسف الزهراني", email: "yousef.zahrani@example.com" },
+  { en: "Huda Al-Shehri", ar: "هدى الشهري", email: "huda.shehri@example.com" },
+  { en: "Bader Al-Otaibi", ar: "بدر العتيبي", email: "bader.otaibi@example.com" },
+  { en: "Reema Al-Subaie", ar: "ريما السبيعي", email: "reema.subaie@example.com" },
+  { en: "Majed Al-Anazi", ar: "ماجد العنزي", email: "majed.alanazi@example.com" },
+];
+const guest = guestList[i % guestList.length];
+return (
+  <tr key={i}>
+    <td>
+      {a.t(guest.en, guest.ar)}
+    </td>
+    <td>{guest.email}</td>
                       <td>
                         <span className={`badge ${i < 2 ? "cancelled" : ""}`}>
                           {a.t(i < 2 ? "Cancelled" : "Confirmed", i < 2 ? "ملغاة" : "مؤكدة")}
